@@ -1,0 +1,11 @@
+{
+  "stanchion_signed": 1,
+  "kind": "revocation",
+  "payload": {
+    "revoked": []
+  },
+  "alg": "ed25519",
+  "signer": "khOcVvffBSju0AIdv/FxUtTIxbv63xGS3pXeW+6JjPQ=",
+  "signed_at": "2026-06-05T22:42:55.186648Z",
+  "sig": "/kkqzdjdE+iF/YfwNk9p+aVnRLbKEwGQukkR20nkHPCkC4XlXtsuAgxLYt/EEN930sxHM9lmQ6ebO9Lgz/GxBA=="
+}
