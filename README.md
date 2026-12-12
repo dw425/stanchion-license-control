@@ -26,3 +26,19 @@ git commit -am "revoke lic_xxxxxxxx" && git push
 ```
 
 A daemon that sees its own token-id in this list expires immediately.
+
+## Hosting (Cloudflare Workers)
+
+`worker/` is the Worker behind `license.stanchionai.com` and
+`license-mirror.stanchionai.com`. It relays `licenses/revocations.json` from this
+repo byte-for-byte (primary: raw.githubusercontent.com, mirror: jsDelivr, each
+falling back to the other) and answers 200 directly — the daemon never follows
+redirects. Anything that is not a well-formed revocation envelope is a 502, which
+the daemon reads as "cannot confirm". The seat registry (`/v1/...`) is not
+hosted; its 404 is read as "unknown" and leaves the seat status untouched.
+
+`www-redirect/` sends `www.stanchionai.com` to the apex (301).
+
+Deploy: `cd worker && npx wrangler deploy` (and the same in `www-redirect/`).
+The custom-domain routes create the DNS records. A revocation needs no
+redeploy: push the re-signed file and caches turn over within 5 minutes.

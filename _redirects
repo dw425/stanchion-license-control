@@ -1,4 +1,0 @@
-# Cloudflare Pages: serve the signed list at the path the daemon fetches
-# (https://license.stanchionai.com/revocations.json). A 200 rewrite, not a
-# redirect: the daemon's outbound client never follows redirects (F-29).
-/revocations.json  /licenses/revocations.json  200
